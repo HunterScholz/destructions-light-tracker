@@ -5,8 +5,8 @@ export const locations: Location[] = [
         id: "sunblight",
         name: "Sunblight",
 
-        x: 0,
-        y: 0,
+        x: 50.5,
+        y: 80.5,
 
         description: "?",
 
@@ -18,8 +18,8 @@ export const locations: Location[] = [
         id: "dougans-hole",
         name: "Dougan's Hole",
 
-        x: 0,
-        y: 0,
+        x: 39.75,
+        y: 55.25,
 
         description: 
             `The dragon destroys every structure in town, including the docks, in 30 minutes. 
@@ -43,8 +43,8 @@ export const locations: Location[] = [
         id: "good-mead",
         name: "Good Mead",
 
-        x: 0,
-        y: 0,
+        x: 45.925,
+        y: 50.25,
 
         description: 
             `The dragon spares the Mead Hall, but it destroys every other structure in town 
@@ -68,8 +68,8 @@ export const locations: Location[] = [
         id: "easthaven",
         name: "Easthaven",
 
-        x: 0,
-        y: 0,
+        x: 57.95,
+        y: 44.63,
 
         description: 
             `Here, the dragon faces its first real challenge. Although it catches the town by
@@ -103,8 +103,8 @@ export const locations: Location[] = [
         id: "caer-dineval",
         name: "Caer Dineval",
 
-        x: 0,
-        y: 0,
+        x: 58.55,
+        y: 31.225,
 
         description: 
             `The dragon lands between the castle and the rest of the town. It then moves through 
@@ -132,8 +132,8 @@ export const locations: Location[] = [
         id: "caer-konig",
         name: "Caer Konig",
 
-        x: 0,
-        y: 0,
+        x: 62.75,
+        y: 22.39,
 
         description:
             `The dragon destroys every structure in town in 1½ hours. Speaker Trovus, the town’s 
@@ -163,8 +163,8 @@ export const locations: Location[] = [
         id: "termalaine",
         name: "Termalaine",
 
-        x: 0,
-        y: 0,
+        x: 42.1,
+        y: 21.72,
 
         description: 
             `Termalaine’s residents take refuge in the nearby mines while the militia defends the town.
@@ -192,8 +192,8 @@ export const locations: Location[] = [
         id: "lonelywood",
         name: "Lonelywood",
 
-        x: 0,
-        y: 0,
+        x: 39.05,
+        y: 18.15,
 
         description: 
             `Local fishers witness the dragon’s attack on Termalaine and rush home to 
@@ -217,8 +217,8 @@ export const locations: Location[] = [
         id: "bremen",
         name: "Bremen",
 
-        x: 0,
-        y: 0,
+        x: 28.23,
+        y: 30.5,
 
         description: 
             `As the dragon flies over Maer Dualdon, it spots many of Bremen’s residents 
@@ -243,8 +243,8 @@ export const locations: Location[] = [
         id: "targos",
         name: "Targos",
 
-        x: 0,
-        y: 0,
+        x: 30.55,
+        y: 34.65,
 
         description: 
             `Speaker Maxildanarr’s network of spies throughout Ten-Towns alerted him to 
@@ -279,8 +279,8 @@ export const locations: Location[] = [
         id: "bryn-shander1",
         name: "Bryn Shander",
 
-        x: 0,
-        y: 0,
+        x: 35.45,
+        y: 39.82,
 
         description: 
             `By the time the dragon shows up, Bryn Shander is bursting at the seams with refugees 

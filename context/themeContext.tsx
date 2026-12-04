@@ -33,7 +33,7 @@ export function ThemeContextProvider(props: { children: ReactNode }) {
             // Other typography
             body1: {fontFamily: bookinsanity.style.fontFamily, fontSize: '1.5rem',},
             body2: {fontFamily: bookinsanity.style.fontFamily,},
-            button: {fontFamily: scalySans.style.fontFamily, fontSize: '1.5rem',},
+            button: {fontFamily: zatanna.style.fontFamily, fontSize: '1.5rem',},
 
             // Custom Typography
             // Add these to types/mui.d.ts

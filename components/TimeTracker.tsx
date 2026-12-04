@@ -71,7 +71,7 @@ export default function TimeTracker({
                 >
                     Increment Half Hour
                 </Button>
-
+                    
             </div>
         </div>
     )

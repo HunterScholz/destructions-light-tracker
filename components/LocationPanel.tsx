@@ -38,20 +38,18 @@ export default function LocationPanel({
                 {location.name}
             </Typography>
 
-            <Typography>
-                {location.description
-                    .split(/\n\s*\n/)
-                    .map((paragraph, index) => (
-                        <Typography
-                            key={index}
-                            variant="body2"
-                            sx={{whiteSpace: 'normal', mb: 2}}
-                        >
-                            {paragraph.replace(/\s*\n\s*/g, ' ')}
-                        </Typography>
-                    ))
-                }
-            </Typography>
+            {location.description
+                .split(/\n\s*\n/)
+                .map((paragraph, index) => (
+                    <Typography
+                        key={index}
+                        variant="body2"
+                        sx={{whiteSpace: 'normal', mb: 2}}
+                    >
+                        {paragraph.replace(/\s*\n\s*/g, ' ')}
+                    </Typography>
+                ))
+            }
 
             <Typography variant="quoteText">
                 Status: {status}
