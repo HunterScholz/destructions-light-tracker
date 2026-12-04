@@ -1,3 +1,9 @@
+export type AttackPhase = {
+    durationHours: number
+    deathsPerHalfHour: number
+    damagePerHalfHour: number
+}
+
 export type Location = {
     id: string
     name: string
@@ -7,9 +13,7 @@ export type Location = {
 
     description: string
 
-    attackStartHour: number
-    attackDurationHour: number
+    travelHoursFromPrevious: number
 
-    deathsPerHalfHour: number
-    damagePerHalfHour: number
+    attackPhases: AttackPhase[]
 }

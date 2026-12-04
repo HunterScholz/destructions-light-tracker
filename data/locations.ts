@@ -10,11 +10,8 @@ export const locations: Location[] = [
 
         description: "?",
 
-        attackStartHour: 0,
-        attackDurationHour: 0,
-
-        deathsPerHalfHour: 0,
-        damagePerHalfHour: 0
+        travelHoursFromPrevious: 0,
+        attackPhases: []
     },
 
     {
@@ -32,11 +29,14 @@ export const locations: Location[] = [
             Twenty-five people (half of the population) are killed. The survivors, including Speaker 
             Durmoot, flee to Bryn Shander with their most cherished possessions and some of their livestock.`,
 
-        attackStartHour: 2,
-        attackDurationHour: 0.5,
-
-        deathsPerHalfHour: 25,
-        damagePerHalfHour: 0
+        travelHoursFromPrevious: 2,
+        attackPhases: [
+            {
+                durationHours: 0.5,
+                deathsPerHalfHour: 25,
+                damagePerHalfHour: 0
+            }
+        ]
     },
 
     {
@@ -54,11 +54,14 @@ export const locations: Location[] = [
             into the woods before veering toward the Eastway and following the road to Bryn 
             Shander, taking most of their livestock with them.`,
 
-        attackStartHour: 0.5,
-        attackDurationHour: 1,
-
-        deathsPerHalfHour: 12.5,
-        damagePerHalfHour: 0
+        travelHoursFromPrevious: 0.5,
+        attackPhases: [
+            {
+                durationHours: 1,
+                deathsPerHalfHour: 12.5,
+                damagePerHalfHour: 0
+            }
+        ]
     },
 
     {
@@ -86,11 +89,14 @@ export const locations: Location[] = [
             If he’s alive and present when the dragon attacks, Speaker Waylen is killed when six duergar 
             storm the Town Hall and confiscate any chardalyn they find there.`,
 
-        attackStartHour: 1.5,
-        attackDurationHour: 8,
-
-        deathsPerHalfHour: 15.625,
-        damagePerHalfHour: 0.625
+        travelHoursFromPrevious: 1.5,
+        attackPhases: [
+            {
+                durationHours: 8,
+                deathsPerHalfHour: 15.625,
+                damagePerHalfHour: 0.625
+            }
+        ]
     },
 
     {
@@ -112,11 +118,14 @@ export const locations: Location[] = [
             lurking in Dinev’s Rest. When the dragon attacks, the duergar emerge from the dilapidated 
             inn, enlarge themselves to ogre size, and join the battle.`,
 
-        attackStartHour: 1,
-        attackDurationHour: 1,
-
-        deathsPerHalfHour: 50,
-        damagePerHalfHour: 0
+        travelHoursFromPrevious: 1,
+        attackPhases: [
+            {
+                durationHours: 1,
+                deathsPerHalfHour: 50,
+                damagePerHalfHour: 0
+            }
+        ]
     },
 
     {
@@ -140,11 +149,14 @@ export const locations: Location[] = [
             others are murdered by the duergar lurking in town (see “Caer-Dineval”). Only fifty refugees 
             from Caer-Konig make it all the way to Bryn Shander.`,
 
-        attackStartHour: 1,
-        attackDurationHour: 1.5,
-
-        deathsPerHalfHour: 50/3,
-        damagePerHalfHour: 0
+        travelHoursFromPrevious: 1,
+        attackPhases: [
+            {
+                durationHours: 1.5,
+                deathsPerHalfHour: 50/3,
+                damagePerHalfHour: 0
+            }
+        ]
     },
 
     {
@@ -166,11 +178,14 @@ export const locations: Location[] = [
             of the remaining five hundred people flee to Targos and continue to Bryn Shander, while the 
             rest (including Speaker Masthew) remain holed up in the mines.`,
 
-        attackStartHour: 2,
-        attackDurationHour: 6,
-
-        deathsPerHalfHour: 100/12,
-        damagePerHalfHour: 5/12
+        travelHoursFromPrevious: 2,
+        attackPhases: [
+            {
+                durationHours: 6,
+                deathsPerHalfHour: 100/12,
+                damagePerHalfHour: 5/12
+            }
+        ]
     },
 
     {
@@ -188,11 +203,14 @@ export const locations: Location[] = [
             retreated to the woods or sailed to Targos. The dragon takes 2 hours to lay 
             waste to the empty town, leveling every building and destroying every dock.`,
 
-        attackStartHour: 0.5,
-        attackDurationHour: 2,
-
-        deathsPerHalfHour: 0,
-        damagePerHalfHour: 0
+        travelHoursFromPrevious: 0.5,
+        attackPhases: [
+            {
+                durationHours: 2,
+                deathsPerHalfHour: 0,
+                damagePerHalfHour: 0
+            }
+        ]
     },
 
     {
@@ -211,11 +229,14 @@ export const locations: Location[] = [
             town proper, including Speaker Shalescar, Cora Mulphoon, and the entire militia. The 
             remaining fifty residents flee to Bryn Shander, leaving everything behind.`,
 
-        attackStartHour: 1.5,
-        attackDurationHour: 2,
-
-        deathsPerHalfHour: 25,
-        damagePerHalfHour: 5/4
+        travelHoursFromPrevious: 1.5,
+        attackPhases: [
+            {
+                durationHours: 2,
+                deathsPerHalfHour: 25,
+                damagePerHalfHour: 5/4
+            }
+        ]
     },
 
     {
@@ -244,11 +265,14 @@ export const locations: Location[] = [
             Maxildanarr has fled to a Zhentarim safe house in Bryn Shander. Skath, his faithful 
             tiefling militia captain, is one of many sacrificial pawns left behind to cover his escape.`,
 
-        attackStartHour: 0.5,
-        attackDurationHour: 8,
-
-        deathsPerHalfHour: 31.25,
-        damagePerHalfHour: 0.9375
+        travelHoursFromPrevious: 0.5,
+        attackPhases: [
+            {
+                durationHours: 8,
+                deathsPerHalfHour: 31.25,
+                damagePerHalfHour: 0.9375
+            }
+        ]
     },
 
     {
@@ -287,53 +311,18 @@ export const locations: Location[] = [
             \n
             Speaker Durmoot of Dougan’s Hole is killed by duergar, but Speaker Maxildanarr of Targos survives.`,
 
-        attackStartHour: 0.5,
-        attackDurationHour: 6,
-
-        deathsPerHalfHour: 100,
-        damagePerHalfHour: 10/12
-    },
-
-    {
-        id: "bryn-shander2",
-        name: "Bryn Shander",
-
-        x: 0,
-        y: 0,
-
-        description:
-            `By the time the dragon shows up, Bryn Shander is bursting at the seams with refugees 
-            from other settlements. This is where Ten-Towns makes its final stand. Although the 
-            outer walls offer no defense against the flying dragon, people can hide in the town’s 
-            root cellars.
-            \n
-            The dragon strafes the town for 6 hours, remaining airborne the whole time and eliminating 
-            anyone who tries to get away. It then lands inside the walls and spends another 6 hours 
-            going from one smoldering ruin to the next, hunting down survivors. After 12 hours of attacks 
-            on Bryn Shander, the dragon returns to Xardorok’s fortress for repairs. (If Xardorok is dead, 
-            no repairs are forthcoming, and the dragon remains at the duergar fortress.)
-            \n
-            The Northlook is damaged but not destroyed. Both Blackiron Blades and the House of the Morninglord 
-            are lost, along with almost every other establishment.
-            \n
-            While the dragon does its work, duergar prowl through town, murdering leaders, spellcasters, 
-            and other key figures.
-            \n
-            Bryn Shander’s population balloons from 1,200 to 2,700 when the refugees from other settlements 
-            are accounted for. The dragon and the duergar claim 200 lives each hour, leaving the devastated 
-            town with a population of 300 when all is said and done. Roughly half of these survivors are Bryn 
-            Shander natives; the rest are refugees from other settlements.
-            \n
-            Scramsax, the proprietor of the Northlook, falls to the dragon. Mishann, the priest of Amaunator, 
-            administers healing as best she can and survives without injury. Sheriff Markham Southwell personally 
-            thwarts a duergar assassination attempt against Speaker Duvessa Shane; both leaders are scarred but survive.
-            \n
-            Speaker Durmoot of Dougan’s Hole is killed by duergar, but Speaker Maxildanarr of Targos survives.`,
-
-        attackStartHour: 0,
-        attackDurationHour: 6,
-
-        deathsPerHalfHour: 100,
-        damagePerHalfHour: 2.5
-    },
+        travelHoursFromPrevious: 0.5,
+        attackPhases: [
+            { // Arial Attack
+                durationHours: 6,
+                deathsPerHalfHour: 100,
+                damagePerHalfHour: 10/12
+            },
+            { // Ground Attack
+                durationHours: 6,
+                deathsPerHalfHour: 100,
+                damagePerHalfHour: 2.5
+            }
+        ]
+    }
 ]

@@ -1,0 +1,78 @@
+'use client'
+
+import { Button, Slider, Typography } from "@mui/material"
+
+type TimeTrackerProps = {
+    elapsedIntervals: number
+    onTimeChange: (value: number) => void
+    totalDeaths: number
+}
+
+export default function TimeTracker({
+    elapsedIntervals,
+    onTimeChange,
+    totalDeaths
+}: TimeTrackerProps){
+    const elapsedHours = elapsedIntervals * 0.5
+    // Starting Time 12:00 AM by default
+    const startMinutes = 0;
+    const currentMinutes = startMinutes + elapsedIntervals * 30
+
+    const hours = Math.floor(currentMinutes / 60) % 24
+    const minutes = currentMinutes % 60
+    const period = hours >= 12 ? 'PM' : 'AM'
+
+    const displayHour = hours % 12 || 12
+    const formattedTime = `${displayHour}:${String(minutes).padStart(2, '0')} ${period}`
+
+    return (
+        <div className="time-tracker">
+
+            <div className="time-stat">
+
+                <Typography variant="h2">
+                    {formattedTime}
+                </Typography>
+
+                <Typography variant="h2">
+                    {totalDeaths} Deaths
+                </Typography>
+
+                <Typography variant="h2">
+                    {elapsedHours} Hours
+                </Typography>
+
+            </div>
+
+            <div className="time-controls">
+
+                <Button
+                    variant="contained"
+                    disabled={elapsedIntervals === 0}
+                    onClick={() =>
+                        onTimeChange(elapsedIntervals - 1)
+                    }
+                >
+                    Decrement Half Hour
+                </Button>
+
+                <Slider
+                    min={0}
+                    max={48}
+                    step={1}
+                    value={elapsedIntervals}
+                    onChange={(_, value) => onTimeChange(value as number)}
+                />
+
+                <Button
+                    variant="contained"
+                    disabled={elapsedIntervals === 48}
+                    onClick={() => onTimeChange(elapsedIntervals + 1)}
+                >
+                    Increment Half Hour
+                </Button>
+
+            </div>
+        </div>
+    )
+}
