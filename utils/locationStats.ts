@@ -5,10 +5,7 @@ export type LocationStats = {
     totalDamage: number
 }
 
-export function calculateLocationStats(
-    location: ScheduledLocation,
-    currentHour: number
-): LocationStats {
+export function calculateLocationStats(location: ScheduledLocation, currentHour: number): LocationStats {
     const elapsedSinceArrival = currentHour - location.arrivalHour
 
     let totalDeaths = 0
@@ -36,10 +33,7 @@ export function calculateLocationStats(
 
 export type AttackStatus = | "upcoming" | "attacking" | "completed"
 
-export function getAttackStatus(
-    location: ScheduledLocation,
-    currentHour: number
-): AttackStatus {
+export function getAttackStatus(location: ScheduledLocation, currentHour: number): AttackStatus {
     if(currentHour < location.arrivalHour) return "upcoming"
     if(currentHour < location.departureHour) return "attacking"
     return "completed"

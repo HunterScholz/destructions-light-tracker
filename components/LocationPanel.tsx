@@ -10,10 +10,7 @@ type LocationPanelProps = {
     currentHour: number
 }
 
-export default function LocationPanel({
-    location,
-    currentHour,
-}: LocationPanelProps) {
+export default function LocationPanel({location, currentHour}: LocationPanelProps){
     if(!location){
         return (
             <Paper className="location-panel">

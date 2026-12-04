@@ -8,11 +8,7 @@ type TimeTrackerProps = {
     totalDeaths: number
 }
 
-export default function TimeTracker({
-    elapsedIntervals,
-    onTimeChange,
-    totalDeaths
-}: TimeTrackerProps){
+export default function TimeTracker({elapsedIntervals, onTimeChange, totalDeaths}: TimeTrackerProps){
     const elapsedHours = elapsedIntervals * 0.5
     // Starting Time 12:00 AM by default
     const startMinutes = 0;
@@ -25,24 +21,35 @@ export default function TimeTracker({
     const displayHour = hours % 12 || 12
     const formattedTime = `${displayHour}:${String(minutes).padStart(2, '0')} ${period}`
 
+    const maxtime = 113
+
     return (
         <div className="time-tracker">
 
-            <div className="time-stat">
+            <table className="time-stat-table">
+                <tbody>
+                    <tr>
+                        <td>
+                            <Typography variant="h2">
+                                {formattedTime}
+                            </Typography>
+                        </td>
 
-                <Typography variant="h2">
-                    {formattedTime}
-                </Typography>
+                        <td>
+                            <Typography variant="h2">
+                                {totalDeaths} Deaths
+                            </Typography>
+                        </td>
 
-                <Typography variant="h2">
-                    {totalDeaths} Deaths
-                </Typography>
+                        <td>
+                            <Typography variant="h2">
+                                {elapsedHours} Hours
+                            </Typography>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
 
-                <Typography variant="h2">
-                    {elapsedHours} Hours
-                </Typography>
-
-            </div>
 
             <div className="time-controls">
 
@@ -58,7 +65,7 @@ export default function TimeTracker({
 
                 <Slider
                     min={0}
-                    max={48}
+                    max={maxtime}
                     step={1}
                     value={elapsedIntervals}
                     onChange={(_, value) => onTimeChange(value as number)}
@@ -66,7 +73,7 @@ export default function TimeTracker({
 
                 <Button
                     variant="contained"
-                    disabled={elapsedIntervals === 48}
+                    disabled={elapsedIntervals === maxtime}
                     onClick={() => onTimeChange(elapsedIntervals + 1)}
                 >
                     Increment Half Hour

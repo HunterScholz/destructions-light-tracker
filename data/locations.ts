@@ -2,13 +2,13 @@ import { Location } from "@/types/tracker";
 
 export const locations: Location[] = [
     {
-        id: "sunblight",
+        id: "sunblight-start",
         name: "Sunblight",
 
         x: 50.5,
         y: 80.5,
 
-        description: "?",
+        description: "",
 
         travelHoursFromPrevious: 0,
         attackPhases: []
@@ -324,5 +324,21 @@ export const locations: Location[] = [
                 damagePerHalfHour: 2.5
             }
         ]
-    }
+    },
+
+    {
+        id: "sunblight-return",
+        name: "Sunblight",
+
+        x: 50.5,
+        y: 80.5,
+
+        description: 
+            `The dragon flies back to Xardorok’s fortress and remains there, in the forge. 
+            If Xardorok is still alive in this fortress, he makes the necessary repairs. The dragon regains 
+            1d6 hit points at the end of every hour of repair work.`,
+
+        travelHoursFromPrevious: 3.5,
+        attackPhases: []
+    },
 ]

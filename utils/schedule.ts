@@ -25,5 +25,46 @@ export function calculateSchedule(locations: Location[]): ScheduledLocation[] {
     })
 }
 
-// import { calculateSchedule } from "@/utils/schedule";
-// const scheduledLocations = calculateSchedule(locations);
+export function getDragonPosition(locations: ScheduledLocation[], currentHour: number){
+    const attackingLocation = locations.find(location =>
+        currentHour >= location.arrivalHour && 
+        currentHour < location.departureHour)
+
+    if(attackingLocation)
+        return {
+            x: attackingLocation.x,
+            y: attackingLocation.y
+        }
+
+    const nextIndex = locations.findIndex(location =>
+        currentHour < location.arrivalHour)
+
+    if(nextIndex === -1){
+        const lastLocation = locations[locations.length-1]
+
+        return {
+            x: lastLocation.x,
+            y: lastLocation.y
+        }
+    }
+
+    const nextLocation = locations[nextIndex]
+    const previousLocation = locations[nextIndex-1]
+
+    if(!previousLocation)
+        return {
+            x: nextLocation.x,
+            y: nextLocation.y
+        }
+
+    const travelStart = previousLocation.departureHour
+    const travelEnd = nextLocation.arrivalHour
+    const travelProgress = (currentHour - travelStart) / (travelEnd - travelStart)
+
+    const progress = Math.max(0, Math.min(1, travelProgress))
+
+    return {
+        x: previousLocation.x + (nextLocation.x - previousLocation.x) * progress,
+        y: previousLocation.y + (nextLocation.y - previousLocation.y) * progress
+    }
+}

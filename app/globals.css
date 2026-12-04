@@ -112,12 +112,22 @@
     box-sizing: border-box;
 }
 
-.time-stat {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-    gap: 20px;
+.time-stat-table {
+    width: 88.8%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.time-stat-table td {
+    width: 33.33%;
+    text-align: right;
+    padding: 10px 20px;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.time-stat-table td .MuiTypography-root {
+    font-variant-numeric: tabular-nums;
 }
 
 .time-controls {
@@ -128,4 +138,39 @@
 
 .time-controls .MuiSlider-root {
     flex: 1;
+}
+
+/* Buttons that can be clicked */
+.time-tracker button:not(:disabled) {
+  background-color: #22c5ef;
+  color: #ffffff;
+}
+
+.time-tracker button:not(:disabled):hover {
+  background-color: #19add5;
+}
+
+.time-tracker button:disabled {
+  background-color: #e0e0e0;
+  color: #a0a0a0;
+}
+
+/* Slider */
+.time-tracker .MuiSlider-track {
+  background-color: #22c5ef;
+  border-color: #22c5ef;
+}
+
+.time-tracker .MuiSlider-thumb {
+  background-color: #22c5ef;
+}
+
+.time-tracker .MuiSlider-thumb:hover,
+.time-tracker .MuiSlider-thumb.Mui-focusVisible {
+  box-shadow: 0 0 0 8px rgba(34, 197, 239, 0.16);
+}
+
+.time-tracker .MuiSlider-rail {
+  background-color: #d0d0d0;
+  opacity: 1;
 }

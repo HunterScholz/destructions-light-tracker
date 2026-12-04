@@ -1,7 +1,7 @@
 'use client'
 
 import Image from "next/image"
-import { ScheduledLocation } from "@/utils/schedule"
+import { getDragonPosition, ScheduledLocation } from "@/utils/schedule"
 
 type MapViewProps = {
     locations: ScheduledLocation[]
@@ -10,15 +10,8 @@ type MapViewProps = {
     onSelectLocation: (id: string | null) => void
 }
 
-export default function MapView({
-    locations,
-    selectedLocation,
-    currentHour,
-    onSelectLocation,
-}: MapViewProps) {
-    const dragonLocation = locations.find(location => 
-        currentHour >= location.arrivalHour && 
-        currentHour < location.departureHour)
+export default function MapView({locations, selectedLocation, currentHour, onSelectLocation,}: MapViewProps){
+    const dragonPosition = getDragonPosition(locations, currentHour)
     
     return (
         <div className="map-container" onClick={() => onSelectLocation(null)}>
@@ -47,11 +40,16 @@ export default function MapView({
                     />  
                 ))}
 
-                {dragonLocation && (
+                {dragonPosition && (
                     <div className="dragon-marker" 
-                        style={{left: `${dragonLocation.x}%`, top: `${dragonLocation.y}%`,}}
+                        style={{left: `${dragonPosition.x}%`, top: `${dragonPosition.y}%`,}}
                     >
-                        Dragon!
+                        <Image
+                            src="/images/dragon.webp"
+                            alt="Dragon"
+                            height={30}
+                            width={30}
+                        />
                     </div>
                 )}
             </div>
