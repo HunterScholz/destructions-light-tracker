@@ -18,12 +18,6 @@ export const nodesto = localFont({
     variable: '--font-nodesto',
 })
 
-export const scalySans = localFont({
-    src: './ScalySans/Scaly Sans.otf',
-    display: 'swap',
-    variable: '--font-scaly-sans',
-})
-
 // Fonts Sourced:
 // https://github.com/jonathonf/solbera-dnd-fonts.git
 // https://benlk.github.io/solbera-dnd-fonts/#bookinsanity

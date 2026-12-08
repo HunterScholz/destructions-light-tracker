@@ -17,9 +17,7 @@ export default function MapView({locations, selectedLocation, currentHour, onSel
 
     const currentLocation = locations.find((location, index) =>{
         const isStart = index == 0 && currentHour == 0
-
         const isEnd = index == locations.length-1 && currentHour >= location.arrivalHour
-
         const isAttacking = currentHour >= location.arrivalHour && currentHour < location.departureHour
 
         return isStart || isEnd || isAttacking

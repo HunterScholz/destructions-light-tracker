@@ -22,7 +22,7 @@ export default function TimeTracker({elapsedIntervals, onTimeChange, totalDeaths
     const displayHour = hours % 12 || 12
     const formattedTime = `${displayHour}:${String(minutes).padStart(2, '0')} ${period}`
 
-    const maxtime = 113
+    const maxTime = 113
 
     return (
         <div className="time-tracker">
@@ -57,16 +57,14 @@ export default function TimeTracker({elapsedIntervals, onTimeChange, totalDeaths
                 <Button
                     variant="contained"
                     disabled={elapsedIntervals === 0}
-                    onClick={() =>
-                        onTimeChange(elapsedIntervals - 1)
-                    }
+                    onClick={() =>onTimeChange(elapsedIntervals - 1)}
                 >
                     Decrement Half Hour
                 </Button>
 
                 <Slider
                     min={0}
-                    max={maxtime}
+                    max={maxTime}
                     step={1}
                     value={elapsedIntervals}
                     onChange={(_, value) => onTimeChange(value as number)}
@@ -74,7 +72,7 @@ export default function TimeTracker({elapsedIntervals, onTimeChange, totalDeaths
 
                 <Button
                     variant="contained"
-                    disabled={elapsedIntervals === maxtime}
+                    disabled={elapsedIntervals === maxTime}
                     onClick={() => onTimeChange(elapsedIntervals + 1)}
                 >
                     Increment Half Hour

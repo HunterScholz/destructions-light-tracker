@@ -47,8 +47,7 @@ export function getDragonPosition(locations: ScheduledLocation[], currentHour: n
             y: attackingLocation.y
         }
 
-    const nextIndex = locations.findIndex(location =>
-        currentHour < location.arrivalHour)
+    const nextIndex = locations.findIndex(location => currentHour < location.arrivalHour)
 
     if(nextIndex === -1){
         const lastLocation = locations[locations.length-1]
