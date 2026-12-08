@@ -2,6 +2,7 @@
 
 import { TrackerSettings as TrackerSettingsType } from "@/types/tracker"
 import { ScheduledLocation } from "@/utils/schedule"
+import { Typography } from "@mui/material"
 
 type TrackerSettingsProps = {
     locations: ScheduledLocation[]
@@ -69,10 +70,16 @@ export default function TrackerSettingsPanel({locations, settings, onSettingsCha
 
     return (
         <section className="tracker-settings">
-            <h2>Tracker Settings</h2>
+            <Typography variant="h1">
+                Tracker Settings
+            </Typography>
 
             <div className="starting-time-setting">
-                <label htmlFor="starting-time">Starting Time</label>
+                <label htmlFor="starting-time">
+                    <Typography variant="quoteText">
+                        Starting Time
+                    </Typography>
+                </label>
                 <input
                     id="starting-time"
                     type="time"
@@ -87,7 +94,9 @@ export default function TrackerSettingsPanel({locations, settings, onSettingsCha
 
                 return (
                     <div className="location-setting" key={location.id}>
-                    <h3>{location.name}</h3>
+                    <Typography variant="h4">
+                        {location.name}
+                    </Typography>
 
                     <div className="setting-field">
                         <label>
@@ -116,7 +125,11 @@ export default function TrackerSettingsPanel({locations, settings, onSettingsCha
                             )}
                         />
                         )}
-                        <span>Hours elapsed</span>
+                        <span>
+                            <Typography variant="quoteText">
+                                Hours elapsed
+                            </Typography>
+                        </span>
                     </div>
 
                     <div className="setting-field">

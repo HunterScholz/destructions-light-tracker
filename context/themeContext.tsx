@@ -29,6 +29,7 @@ export function ThemeContextProvider(props: { children: ReactNode }) {
             h1: {fontFamily: nodesto.style.fontFamily,},
             h2: {fontFamily: nodesto.style.fontFamily,},
             h3: {fontFamily: nodesto.style.fontFamily,},
+            h4: {fontFamily: nodesto.style.fontFamily,},
 
             // Other typography
             body1: {fontFamily: bookinsanity.style.fontFamily, fontSize: '1.5rem',},
