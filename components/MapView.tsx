@@ -2,6 +2,8 @@
 
 import Image from "next/image"
 import { getDragonPosition, ScheduledLocation } from "@/utils/schedule"
+import { calculateLocationStats } from "@/utils/locationStats"
+import { useState } from "react"
 
 type MapViewProps = {
     locations: ScheduledLocation[]
@@ -12,9 +14,29 @@ type MapViewProps = {
 
 export default function MapView({locations, selectedLocation, currentHour, onSelectLocation,}: MapViewProps){
     const dragonPosition = getDragonPosition(locations, currentHour)
+
+    const currentLocation = locations.find((location, index) =>{
+        const isStart = index == 0 && currentHour == 0
+
+        const isEnd = index == locations.length-1 && currentHour >= location.arrivalHour
+
+        const isAttacking = currentHour >= location.arrivalHour && currentHour < location.departureHour
+
+        return isStart || isEnd || isAttacking
+    })
+
+    const [showDragonHealth, setShowDragonHealth] = useState(false)
+
+    const maxDragonHealth = 147
+    const dragonHp = Math.max(0, maxDragonHealth - locations.reduce((total, location)=>{
+        return total + calculateLocationStats(location, currentHour).totalDamage
+    }, 0))
     
     return (
-        <div className="map-container" onClick={() => onSelectLocation(null)}>
+        <div className="map-container" 
+            onClick={() => {
+                onSelectLocation(null) 
+                setShowDragonHealth(false)}}>
             <Image
                 src="/images/dragons-flight-path.png"
                 alt="Dragon's Flight Path"
@@ -43,6 +65,11 @@ export default function MapView({locations, selectedLocation, currentHour, onSel
                 {dragonPosition && (
                     <div className="dragon-marker" 
                         style={{left: `${dragonPosition.x}%`, top: `${dragonPosition.y}%`,}}
+                        onClick={(event)=>{
+                            event.stopPropagation()
+                            setShowDragonHealth(true)
+                            if(currentLocation) onSelectLocation(currentLocation.id)
+                        }}
                     >
                         <Image
                             src="/images/dragon.webp"
@@ -50,6 +77,12 @@ export default function MapView({locations, selectedLocation, currentHour, onSel
                             height={30}
                             width={30}
                         />
+
+                        {showDragonHealth && (
+                            <div className="dragon-health">
+                                {Math.floor(dragonHp)}/{maxDragonHealth}
+                            </div>
+                        )}
                     </div>
                 )}
             </div>
