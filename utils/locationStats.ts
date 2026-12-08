@@ -6,7 +6,7 @@ export type LocationStats = {
 }
 
 export function calculateLocationStats(location: ScheduledLocation, currentHour: number): LocationStats {
-    const elapsedSinceArrival = currentHour - location.arrivalHour
+    const elapsedSinceArrival = Math.min(currentHour - location.arrivalHour, location.departureHour - location.arrivalHour)
 
     let totalDeaths = 0
     let totalDamage = 0
@@ -24,6 +24,8 @@ export function calculateLocationStats(location: ScheduledLocation, currentHour:
 
         phaseStartHour = phaseEndHour
     }
+
+    if(currentHour >= location.departureHour) totalDamage += location.additionalDamage
 
     return {
         totalDeaths: Math.round(totalDeaths),

@@ -1,18 +1,27 @@
-import { Location } from "@/types/tracker";
+import { Location, LocationOverrides } from "@/types/tracker";
 
 export type ScheduledLocation = Location & {
     arrivalHour: number
     departureHour: number
+    defaultDeparture: number
     totalAttackHours: number
+    additionalDamage: number
 }
 
-export function calculateSchedule(locations: Location[]): ScheduledLocation[] {
+export function calculateSchedule(locations: Location[], overrides: Record<string, LocationOverrides>): ScheduledLocation[] {
     let previousDeparture = 0
 
-    return locations.map(location => {
-        const arrivalHour = previousDeparture + location.travelHoursFromPrevious
+    return locations.map((location, index) => {
+        const arrivalHour = (index === 0) ? 0 : previousDeparture + location.travelHoursFromPrevious
         const totalAttackHours = location.attackPhases.reduce((total, phase) => total + phase.durationHours, 0)
-        const departureHour = arrivalHour + totalAttackHours
+
+        const defaultDeparture = arrivalHour + totalAttackHours
+        const departureOverride = overrides[location.id]?.departureHour
+
+        const departureHour = (index === 0) ? 0 : 
+            (departureOverride != null && 
+            departureOverride >= arrivalHour && 
+            departureOverride <= defaultDeparture) ? departureOverride : defaultDeparture
 
         previousDeparture = departureHour
 
@@ -20,7 +29,9 @@ export function calculateSchedule(locations: Location[]): ScheduledLocation[] {
             ...location,
             arrivalHour,
             departureHour,
-            totalAttackHours
+            defaultDeparture,
+            totalAttackHours,
+            additionalDamage: overrides[location.id]?.additionalDamage ?? 0,
         }
     })
 }

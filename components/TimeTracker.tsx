@@ -6,12 +6,13 @@ type TimeTrackerProps = {
     elapsedIntervals: number
     onTimeChange: (value: number) => void
     totalDeaths: number
+    startingTimeMinutes: number
 }
 
-export default function TimeTracker({elapsedIntervals, onTimeChange, totalDeaths}: TimeTrackerProps){
+export default function TimeTracker({elapsedIntervals, onTimeChange, totalDeaths, startingTimeMinutes}: TimeTrackerProps){
     const elapsedHours = elapsedIntervals * 0.5
     // Starting Time 12:00 AM by default
-    const startMinutes = 0;
+    const startMinutes = startingTimeMinutes;
     const currentMinutes = startMinutes + elapsedIntervals * 30
 
     const hours = Math.floor(currentMinutes / 60) % 24

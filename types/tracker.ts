@@ -17,3 +17,13 @@ export type Location = {
 
     attackPhases: AttackPhase[]
 }
+
+export type LocationOverrides = {
+    departureHour?: number | null
+    additionalDamage?: number | null
+}
+
+export type TrackerSettings = {
+    startingTimeMinutes: number
+    locationOverrides: Record<string, LocationOverrides>
+}

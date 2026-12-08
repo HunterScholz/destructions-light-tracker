@@ -206,3 +206,40 @@
   background-color: #d0d0d0;
   opacity: 1;
 }
+
+.tracker-settings {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.location-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.location-setting {
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.setting-field,
+.starting-time-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.setting-field input,
+.starting-time-setting input {
+  padding: 8px;
+  font: inherit;
+}
+
+.setting-field input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
