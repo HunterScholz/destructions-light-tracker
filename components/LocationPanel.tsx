@@ -74,7 +74,7 @@ export default function LocationPanel({location, currentHour}: LocationPanelProp
 
             <div className="location-stat">
                 <span>Total Damage</span>
-                <strong>{stats.totalDamage}</strong>
+                <strong>{Math.floor(stats.totalDamage)}</strong>
             </div>
 
         </Paper>

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { loadTrackerState, saveTrackerState } from "@/utils/trackerCookie";
 
 import { locations } from "@/data/locations";
 
@@ -16,11 +17,35 @@ import { TrackerSettings } from "@/types/tracker";
 export default function Home() {
 
   const [elapsedIntervals, setElapsedIntervals] = useState(0)
-  const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
-
   const [trackerSettings, setTrackerSettings] = useState<TrackerSettings>({
     startingTimeMinutes: 0, locationOverrides: {}})
 
+  // Cookies (Date Persistence)
+  const [cookieLoaded, setCookieLoaded] = useState(false)
+
+  useEffect(()=>{
+    const savedState = loadTrackerState()
+
+    console.log("Loaded tracker state:", savedState)
+    
+    if(savedState){
+      setElapsedIntervals(savedState.elapsedIntervals)
+      setTrackerSettings(savedState.trackerSettings)
+    }
+
+    setCookieLoaded(true)
+  }, [])
+
+  useEffect(()=>{
+    if(!cookieLoaded) return
+
+    // console.log("Saving tracker state:", {elapsedIntervals, trackerSettings})
+
+    saveTrackerState({elapsedIntervals, trackerSettings})
+  }, [elapsedIntervals, trackerSettings, cookieLoaded])
+
+
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
   const scheduledLocations = calculateSchedule(locations, trackerSettings.locationOverrides)
   const activeLocation  = scheduledLocations.find(location => location.id == selectedLocation)
 
