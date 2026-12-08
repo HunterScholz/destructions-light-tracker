@@ -76,6 +76,7 @@ export default function MapView({locations, selectedLocation, currentHour, onSel
                             alt="Dragon"
                             height={30}
                             width={30}
+                            loading="eager"
                         />
 
                         {showDragonHealth && (

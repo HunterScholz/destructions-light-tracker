@@ -22,7 +22,9 @@ export const locations: Location[] = [
         y: 55.25,
 
         description: 
-            `The dragon destroys every structure in town, including the docks, in 30 minutes. 
+            `Population: 50
+            \n
+            The dragon destroys every structure in town, including the docks, in 30 minutes. 
             It leaves the Twenty Stones of Thruun untouched. (It was always Xardorok’s intention 
             to study this ancient site to see what power could be drawn from it.)
             \n
@@ -47,7 +49,9 @@ export const locations: Location[] = [
         y: 50.25,
 
         description: 
-            `The dragon spares the Mead Hall, but it destroys every other structure in town 
+            `Population: 100
+            \n
+            The dragon spares the Mead Hall, but it destroys every other structure in town 
             in 1 hour. 
             \n
             Twenty-five people (one-quarter of the population) are killed. The survivors flee 
@@ -72,7 +76,9 @@ export const locations: Location[] = [
         y: 44.63,
 
         description: 
-            `Here, the dragon faces its first real challenge. Although it catches the town by
+            `Population: 750
+            \n
+            Here, the dragon faces its first real challenge. Although it catches the town by
             surprise, the militia reacts quickly and succeeds in wounding the creature.
             \n
             The dragon uses its radiant breath weapon to strafe the town from the air, never landing.
@@ -107,7 +113,9 @@ export const locations: Location[] = [
         y: 31.225,
 
         description: 
-            `The dragon lands between the castle and the rest of the town. It then moves through 
+            `Population: 100
+            \n
+            The dragon lands between the castle and the rest of the town. It then moves through 
             town, leveling one structure after another. All buildings aside from the castle, including 
             the Uphill Climb and Dinev’s Rest, are destroyed in 1 hour. The castle and its inhabitants 
             are spared, for it was Xardorok’s intention to trap the Knights of the Black Sword in their 
@@ -136,7 +144,9 @@ export const locations: Location[] = [
         y: 22.39,
 
         description:
-            `The dragon destroys every structure in town in 1½ hours. Speaker Trovus, the town’s 
+            `Population: 150
+            \n
+            The dragon destroys every structure in town in 1½ hours. Speaker Trovus, the town’s 
             dragonborn defender, is passed out drunk in a snowbank throughout the entire ordeal and 
             wakes to find his settlement wiped out.
             \n
@@ -167,7 +177,9 @@ export const locations: Location[] = [
         y: 21.72,
 
         description: 
-            `Termalaine’s residents take refuge in the nearby mines while the militia defends the town.
+            `Population: 600
+            \n
+            Termalaine’s residents take refuge in the nearby mines while the militia defends the town.
             \n
             The dragon takes 6 hours to destroy the town, leaving no building unharmed. The Eastside 
             is only partially damaged and remains open for business after the dragon’s attack. The Blue 
@@ -196,7 +208,9 @@ export const locations: Location[] = [
         y: 18.15,
 
         description: 
-            `Local fishers witness the dragon’s attack on Termalaine and rush home to 
+            `Population: 100
+            \n
+            Local fishers witness the dragon’s attack on Termalaine and rush home to 
             alert their families and neighbors.
             \n
             When the dragon reaches Lonelywood, the town is empty, its residents having 
@@ -221,7 +235,9 @@ export const locations: Location[] = [
         y: 30.5,
 
         description: 
-            `As the dragon flies over Maer Dualdon, it spots many of Bremen’s residents 
+            `Population: 150
+            \n
+            As the dragon flies over Maer Dualdon, it spots many of Bremen’s residents 
             crossing the lake in boats and sinks them. When it reaches the town, the dragon 
             takes 2 hours to lay waste to the docks and flatten every building.
             \n
@@ -247,7 +263,9 @@ export const locations: Location[] = [
         y: 34.65,
 
         description: 
-            `Speaker Maxildanarr’s network of spies throughout Ten-Towns alerted him to 
+            `Population: 1,000
+            \n
+            Speaker Maxildanarr’s network of spies throughout Ten-Towns alerted him to 
             the dragon shortly after its attacks began, allowing Targos time to prepare. 
             The local militia swells with furious residents eager to defend their town, and 
             siege weapons are brought to bear. Unfortunately, many of the town’s prepared 
@@ -283,7 +301,9 @@ export const locations: Location[] = [
         y: 39.82,
 
         description: 
-            `By the time the dragon shows up, Bryn Shander is bursting at the seams with refugees 
+            `Population: 1,200
+            \n
+            By the time the dragon shows up, Bryn Shander is bursting at the seams with refugees 
             from other settlements. This is where Ten-Towns makes its final stand. Although the 
             outer walls offer no defense against the flying dragon, people can hide in the town’s 
             root cellars.
