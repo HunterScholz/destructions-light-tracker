@@ -49,6 +49,6 @@ Below are some features that I have not implemented and currently don't plan to.
 - Party Location Tracking
 - Light / Dark Mode accessibility
 - The dragon does not regain hit points if it reaches Sunblight early. If the character's didn't manage to take down the dragon, I'm sure you've got bigger problems to deal with.
-- Deaths are tracked in total and specified to each town. This app assumes that what is described in the book is exactly what happens to each town, and any changes will be tracked by the DM.
+- Deaths are tracked in total and not specified to each town. This app assumes that what is described in the book is exactly what happens to each town, and any changes will be tracked by the DM.
 
 If you find any bugs, please create an issue or contact me and I will look into it.
